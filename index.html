@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>坦克大战</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="playfield" aria-label="坦克大战游戏区域">
+      <canvas id="gameCanvas" width="832" height="832" aria-label="坦克大战画布"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="overlay-title">坦克大战</div>
+        <div class="overlay-text">保护基地，击毁所有敌方坦克。</div>
+        <button id="startButton" type="button">开始游戏</button>
+      </div>
+    </section>
+
+    <aside class="hud" aria-label="游戏状态">
+      <div class="brand">Tank Battle</div>
+      <div class="stat-grid">
+        <div>
+          <span>分数</span>
+          <strong id="scoreValue">0</strong>
+        </div>
+        <div>
+          <span>生命</span>
+          <strong id="livesValue">5</strong>
+        </div>
+        <div>
+          <span>关卡</span>
+          <strong id="levelValue">1</strong>
+        </div>
+        <div>
+          <span>敌人</span>
+          <strong id="enemyValue">0</strong>
+        </div>
+      </div>
+
+      <div class="controls" aria-label="游戏操作">
+        <button id="pauseButton" type="button">暂停</button>
+        <button id="restartButton" type="button">重开</button>
+        <button id="shareButton" type="button">分享</button>
+      </div>
+
+      <div class="keys">
+        <div class="key-row">
+          <span>移动</span>
+          <div>
+            <kbd>WASD</kbd>
+            <kbd>方向键</kbd>
+          </div>
+        </div>
+        <div class="key-row">
+          <span>开火</span>
+          <kbd>空格</kbd>
+        </div>
+        <div class="key-row">
+          <span>暂停</span>
+          <kbd>P</kbd>
+        </div>
+      </div>
+
+      <div class="touch-pad" aria-label="触屏操作">
+        <button data-touch="up" type="button">↑</button>
+        <button data-touch="left" type="button">←</button>
+        <button data-touch="fire" type="button">●</button>
+        <button data-touch="right" type="button">→</button>
+        <button data-touch="down" type="button">↓</button>
+      </div>
+    </aside>
+  </main>
+
+  <div id="shareDialog" class="share-dialog is-hidden" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="share-panel">
+      <div class="share-header">
+        <h2 id="shareTitle">分享游戏</h2>
+        <button id="closeShareButton" class="icon-button" type="button" aria-label="关闭">×</button>
+      </div>
+      <label class="share-field">
+        <span>游戏链接</span>
+        <input id="shareUrlInput" type="url" inputmode="url">
+      </label>
+      <div class="qr-wrap">
+        <img id="shareQrImage" alt="坦克大战分享二维码">
+      </div>
+      <p id="shareHint" class="share-hint"></p>
+      <div class="share-actions">
+        <button id="copyShareButton" type="button">复制链接</button>
+        <button id="nativeShareButton" type="button">系统分享</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./game.js?v=share-1"></script>
+</body>
+</html>
