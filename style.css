@@ -17,7 +17,7 @@
 
 html,
 body {
-  height: 100%;
+  min-height: 100%;
 }
 
 body {
@@ -297,7 +297,7 @@ kbd {
   grid-template-rows: repeat(3, 48px);
   justify-content: center;
   gap: 8px;
-  margin-top: auto;
+  margin-top: 0;
 }
 
 .touch-pad button {
@@ -356,12 +356,36 @@ kbd {
 }
 
 @media (max-width: 560px) {
+  body {
+    min-height: 100svh;
+  }
+
   .game-shell {
-    gap: 14px;
+    gap: 10px;
+    padding: 12px 10px calc(18px + env(safe-area-inset-bottom));
+  }
+
+  .playfield {
+    width: min(100%, calc(100vw - 20px));
+  }
+
+  .overlay {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .overlay-title {
+    font-size: clamp(2.1rem, 13vw, 3.8rem);
+  }
+
+  #startButton {
+    min-width: 150px;
+    min-height: 44px;
   }
 
   .hud {
-    padding: 16px;
+    gap: 10px;
+    padding: 14px;
   }
 
   .keys {
@@ -369,10 +393,38 @@ kbd {
   }
 
   .brand {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
+  }
+
+  .stat-grid {
+    gap: 8px;
+  }
+
+  .stat-grid div {
+    min-height: 76px;
+    padding: 10px;
   }
 
   .stat-grid strong {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
+  }
+
+  .controls {
+    gap: 8px;
+  }
+
+  .controls button {
+    min-height: 44px;
+  }
+
+  .touch-pad {
+    grid-template-columns: repeat(3, minmax(54px, 64px));
+    grid-template-rows: repeat(3, 48px);
+    gap: 8px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .touch-pad button {
+    min-height: 48px;
   }
 }
